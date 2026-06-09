@@ -369,7 +369,7 @@ def premarket_gainers(lower_price_limit=gainers_lower_limit,upper_price_limit=ga
 
 
 async def fetch_CIK(ticker_dict, session):  # we hit our own API to get the CIK then we added it to the dic;
-    response = await session.get(f'https://sec.visas.tn/{ticker_dict["ticker"]}',ssl=False)  # {'ticker':'APPL',price:X,gain:Y,CIK:0123231} } we get key AAPL as k and the dict {price:X,gain:Y} as parameter ticker_dict
+    response = await session.get(f'https://cik.tn/{ticker_dict["ticker"]}',ssl=False)  # {'ticker':'APPL',price:X,gain:Y,CIK:0123231} } we get key AAPL as k and the dict {price:X,gain:Y} as parameter ticker_dict
     response.raise_for_status()
     api_response = await response.json()
     ticker_dict['CIK'] = api_response['CIK'] # can be None found but that's okay
