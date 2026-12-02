@@ -282,7 +282,7 @@ async def get_filling(ticker_dict,session,notified_or_discarded,days_limit=numbe
                             print(f'Rights offering found on {ticker_dict["ticker"]} with url {filling_link}, discarded') # for debugging purposes
                             continue
                         print(f'good filling found on {ticker_dict["ticker"]}') 
-                        filling_hyperlink = f'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={ticker_dict["CIK"]}&owner=exclude&count=200'
+                        filling_hyperlink = f'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={ticker_dict["CIK"]}&owner=exclude&count=100'
                         return  {ticker_dict['ticker']: {'link':filling_hyperlink,'price':ticker_dict['price'],'latest_filling_date':latest_filling_date,'gain':ticker_dict['gain']}} # we break here as soon as we find a good one 
                     else:
                         print(f'Shareholder Resale filling found on {ticker_dict["ticker"]}, discarded')
